@@ -1,24 +1,23 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-  value: 0,
+  userdetails: null,
+  userToken: null,
 };
 
-export const counterSlice = createSlice({
-  name: "counter",
+export const userSlice = createSlice({
+  name: "user",
   initialState,
   reducers: {
-    increment: state => {
-      state.value += 1;
+    setUserDetails: (state, action) => {
+      state.userdetails = action.payload;
     },
-    decrement: state => {
-      if (state.value > 0) {
-        state.value -= 1;
-      }
+    setUserToken: (state, action) => {
+      state.userToken = action.payload;
     },
   },
 });
 
-export const { increment, decrement } = counterSlice.actions;
+export const { setUserDetails, setUserToken } = userSlice.actions;
 
-export default counterSlice.reducer;
+export default userSlice.reducer;
